@@ -1,0 +1,4 @@
+<%= link_to 'Meus Posts', 'my_posts'%>
+<% @posts.each do |post| %>
+  <%= render partial: 'posts/post_template', locals: { post: post } %>
+<% end %>

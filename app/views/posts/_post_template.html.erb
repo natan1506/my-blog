@@ -1,0 +1,13 @@
+<div style="margin:10 px;">
+  <h1><%= post.title %></h1>
+  <hr>
+  <p><%= post.description %></p>
+  <p><em>Posted by: <%= post.user.email if post.user %></em></p>
+  <% if post.user.id == current_user.id %>
+    <hr>
+    <%= link_to 'Editar', edit_post_path(post) %>
+    <%= button_to 'Excluir', post, method: :delete, data: { confirm: 'Tem certeza que deseja excluir este post?' } %>
+
+  <% end %>
+  <p><em>Created at: <%= post.created_at.strftime("%B %d, %Y") %></em></p>
+</div>
